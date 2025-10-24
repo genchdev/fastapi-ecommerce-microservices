@@ -1,16 +1,13 @@
-from fastapi import FastAPI
+from fastapi import APIRouter
 
 
-app = FastAPI()
+router = APIRouter()
 
-
-@app.get("/health")
+# Статус сервера
+@router.get("/health")
 def get_health():
     return {
         "status": "ok"
     }
 
 
-if __name__ == "__main__":
-    import uvicorn
-    uvicorn.run("health:app", host="0.0.0.0", port=8000)
